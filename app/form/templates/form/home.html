@@ -1,0 +1,16 @@
+{% extends "application/base.html" %}
+{% block head %}
+    <title>Formulaire</title>
+{% endblock %}
+
+{% block content %}
+<div class="form">
+    <div class="ajouter">
+        <a href="{% url 'content_create' %}" title="creat">
+            Ajouter une rubrique
+        </a>    
+    </div>
+</div>
+
+
+{% endblock %}

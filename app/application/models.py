@@ -75,6 +75,12 @@ class SousNavigation(models.Model):
         return self.nom
 
 class Content(models.Model):
+    TYPE_CHOICES = [
+        ("rubrique", "Rubrique"),
+        ("content", "Contenu"),
+        ("page", "Page"),
+    ]
+
     rubrique = models.ForeignKey(
         Rubrique,
         on_delete=models.CASCADE,
@@ -83,9 +89,26 @@ class Content(models.Model):
 
     title = models.CharField(max_length=255)
     content = models.TextField(blank=True)
-    img = models.CharField(max_length=500, blank=True)
+    img = models.ImageField(
+        upload_to="uploads/",
+        blank=True,
+        null=True
+    )
+    date = models.DateField(
+        "Date d'expiration",
+        blank=True,
+        null=True,
+    )
+    userselect = models.BooleanField(
+        "Sélectionnabilité de l'utilisateur",
+        default=True,
+    )
     lien = models.CharField(max_length=500, blank=True)
-    type = models.CharField(max_length=50, default="content")
+    type = models.CharField(
+        max_length=50,
+        choices=TYPE_CHOICES,
+    )
+    le = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return self.title

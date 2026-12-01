@@ -9,7 +9,6 @@
 {% endblock %}
 
 {% block js %}
-<script src="{% static 'application/js/menu.js' %}"></script>
 {% endblock %}
 
 {% block hero %}
@@ -54,7 +53,40 @@
 {% endblock %}
 
 {% block content %}
-<dl class="contentinfo">
-    
-</dl>
+<section>
+    <div class="maincontent">
+        <section id="pvaccueil">
+            {% for item in articles %}
+                
+                {% comment %} {% include "application/imported/pv-article.html" with item=item %}  {% endcomment %}
+
+            {% endfor %}
+
+            {% comment %}{% if user.is_staff %}{% endcomment %}
+            {% comment %} <form
+                method="get"
+                action="{% url 'content_create' %}"
+                class="content-admin"
+                id="content-create-from"
+            >
+                
+                {% csrf_token %}
+                <button type="submit" class="content-create-button">Ajouter</button>
+            </form> {% endcomment %}
+            {% comment %}{% endif %}{% endcomment %}
+        </section>
+    </div>
+</section>
+
+<dialog id="confirmation" aria-labelledby="confirmation-title">
+    <p id="confirmation-title">Confirmer la suppression de :</p>
+    <div id="preview-rubrique" class="previewrubrique"></div>
+    <div class="dialog-actions">
+        <form method="dialog">
+            <button type="submit">Annuler</button>
+        </form>
+        <button type="button" id="confirm-delete">Supprimer</button>
+    </div>
+</dialog>
+
 {% endblock %}

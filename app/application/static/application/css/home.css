@@ -1,3 +1,4 @@
+@charset "UTF-8";
 #hero {
   margin-left: 0;
   margin-bottom: 1em;
@@ -48,44 +49,305 @@
 .heroinfos .wellcom {
   font-size: 2rem;
 }
-
-.logo_acad {
-  padding: 10px;
+@media (max-width: 1000px) {
+  .heroinfos {
+    padding: 0 1em 2em;
+    margin-bottom: 0;
+  }
+  .heroinfos .wellcom {
+    font-size: 1.8rem !important;
+  }
+  .heroinfos .info-collège {
+    margin: 0;
+    padding: 0;
+  }
 }
 
-.title_zone {
-  padding: 20px;
-  text-align: center;
-}
-.title_zone #site_title {
-  font-size: 2.2rem;
-  font-weight: bold;
+.main .content#content {
+  -webkit-text-size-adjust: 100%;
+  --mediabox-sidebar-width: 25rem;
+  --mediabox-sidebar-height: calc(5rem + 20%);
+  --mediabox-sidebar-close-size: 2rem;
+  --minical-border-color: #ccc;
+  --minical-active-bg: #f3d17a;
+  --minical-active-color: #333;
+  --minical-active-border-color: transparent;
+  --minical-active-bg-hover: #deba5d;
+  --minical-border-dark-color: #999;
+  --minical-day-disabled-color: #999;
+  --minical-calendrier-couleur6-bg: #DBB8DC;
+  --minical-calendrier-couleur6-bg-hover: #cd9fce;
+  --minical-calendrier-couleur6-color: #636;
+  line-height: 1.42857143em;
+  font-family: "marianneregular";
+  font-size: 1rem;
   color: #333;
-  margin: 0;
+  min-height: 1px;
+  margin-left: 0px;
+  float: left;
+  width: 74% !important;
 }
-.title_zone #site_sub {
-  font-size: 1.7rem;
+.main .content#content section {
+  -webkit-text-size-adjust: 100%;
+  --mediabox-sidebar-width: 25rem;
+  --mediabox-sidebar-height: calc(5rem + 20%);
+  --mediabox-sidebar-close-size: 2rem;
+  --minical-border-color: #ccc;
+  --minical-active-bg: #f3d17a;
+  --minical-active-color: #333;
+  --minical-active-border-color: transparent;
+  --minical-active-bg-hover: #deba5d;
+  --minical-border-dark-color: #999;
+  --minical-day-disabled-color: #999;
+  --minical-calendrier-couleur6-bg: #DBB8DC;
+  --minical-calendrier-couleur6-bg-hover: #cd9fce;
+  --minical-calendrier-couleur6-color: #636;
+  line-height: 1.42857143em;
+  font-family: "marianneregular";
+  font-size: 1rem;
+  color: #333;
+  display: block;
+}
+.main .content#content section .maincontent {
+  -webkit-text-size-adjust: 100%;
+  --mediabox-sidebar-width: 25rem;
+  --mediabox-sidebar-height: calc(5rem + 20%);
+  --mediabox-sidebar-close-size: 2rem;
+  --minical-border-color: #ccc;
+  --minical-active-bg: #f3d17a;
+  --minical-active-color: #333;
+  --minical-active-border-color: transparent;
+  --minical-active-bg-hover: #deba5d;
+  --minical-border-dark-color: #999;
+  --minical-day-disabled-color: #999;
+  --minical-calendrier-couleur6-bg: #DBB8DC;
+  --minical-calendrier-couleur6-bg-hover: #cd9fce;
+  --minical-calendrier-couleur6-color: #636;
+  line-height: 1.42857143em;
+  font-family: "marianneregular";
+  font-size: 1rem;
   color: #333;
 }
-
-.main {
+.main .content#content section .maincontent #pvaccueil {
+  -webkit-text-size-adjust: 100%;
+  --mediabox-sidebar-width: 25rem;
+  --mediabox-sidebar-height: calc(5rem + 20%);
+  --mediabox-sidebar-close-size: 2rem;
+  --minical-border-color: #ccc;
+  --minical-active-bg: #f3d17a;
+  --minical-active-color: #333;
+  --minical-active-border-color: transparent;
+  --minical-active-bg-hover: #deba5d;
+  --minical-border-dark-color: #999;
+  --minical-day-disabled-color: #999;
+  --minical-calendrier-couleur6-bg: #DBB8DC;
+  --minical-calendrier-couleur6-bg-hover: #cd9fce;
+  --minical-calendrier-couleur6-color: #636;
+  line-height: 1.42857143em;
+  font-family: "marianneregular";
+  font-size: 1rem;
+  color: #333;
+  padding: 0;
+  margin: 10px 0px 0px 0px;
   display: flex;
-  align-items: flex-start;
-  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: space-between;
 }
-.main .side {
-  order: 2;
-  width: 300px;
-  flex-shrink: 0;
+.main .content#content section .maincontent #pvaccueil li.content {
+  -webkit-text-size-adjust: 100%;
+  --mediabox-sidebar-width: 25rem;
+  --mediabox-sidebar-height: calc(5rem + 20%);
+  --mediabox-sidebar-close-size: 2rem;
+  --minical-border-color: #ccc;
+  --minical-active-bg: #f3d17a;
+  --minical-active-color: #333;
+  --minical-active-border-color: transparent;
+  --minical-active-bg-hover: #deba5d;
+  --minical-border-dark-color: #999;
+  --minical-day-disabled-color: #999;
+  --minical-calendrier-couleur6-bg: #DBB8DC;
+  --minical-calendrier-couleur6-bg-hover: #cd9fce;
+  --minical-calendrier-couleur6-color: #636;
+  line-height: 1.42857143em;
+  font-family: "marianneregular";
+  font-size: 1rem;
+  color: #333;
+  list-style: none;
+  border: none;
+  box-shadow: 3px 3px 0px #D0D0D0;
+  padding: 0px 0px 20px 0px;
+  margin: 0px;
+  margin-bottom: 30px;
+  overflow: hidden;
+  width: 48%;
+  height: 280px;
+  margin-right: 6px;
+  list-style: none;
+  border: none;
+  box-shadow: 3px 3px 0px #D0D0D0;
+  padding-bottom: 20px;
+  margin-bottom: 30px;
+  overflow: hidden;
 }
-.main .content {
-  order: 1;
-  flex: 1;
+.main .content#content section .maincontent #pvaccueil li.content:hover {
+  background-color: #F7F7F8;
+  box-shadow: 1px 1px 0px #D0D0D0;
+}
+.main .content#content section .maincontent #pvaccueil li.content:nth-child(odd) {
+  margin-right: 10px;
+}
+.main .content#content section .maincontent #pvaccueil li.content a.pv {
+  -webkit-text-size-adjust: 100%;
+  --mediabox-sidebar-width: 25rem;
+  --mediabox-sidebar-height: calc(5rem + 20%);
+  --mediabox-sidebar-close-size: 2rem;
+  --minical-border-color: #ccc;
+  --minical-active-bg: #f3d17a;
+  --minical-active-color: #333;
+  --minical-active-border-color: transparent;
+  --minical-active-bg-hover: #deba5d;
+  --minical-border-dark-color: #999;
+  --minical-day-disabled-color: #999;
+  --minical-calendrier-couleur6-bg: #DBB8DC;
+  --minical-calendrier-couleur6-bg-hover: #cd9fce;
+  --minical-calendrier-couleur6-color: #636;
+  line-height: 1.42857143em;
+  font-family: "marianneregular";
+  font-size: 1rem;
+  list-style: none;
+  text-decoration: none;
+  color: rgba(34, 139, 204, 0.7) !important;
+}
+.main .content#content section .maincontent #pvaccueil li.content a.pv .pv-log {
+  -webkit-text-size-adjust: 100%;
+  --mediabox-sidebar-width: 25rem;
+  --mediabox-sidebar-height: calc(5rem + 20%);
+  --mediabox-sidebar-close-size: 2rem;
+  --minical-border-color: #ccc;
+  --minical-active-bg: #f3d17a;
+  --minical-active-color: #333;
+  --minical-active-border-color: transparent;
+  --minical-active-bg-hover: #deba5d;
+  --minical-border-dark-color: #999;
+  --minical-day-disabled-color: #999;
+  --minical-calendrier-couleur6-bg: #DBB8DC;
+  --minical-calendrier-couleur6-bg-hover: #cd9fce;
+  --minical-calendrier-couleur6-color: #636;
+  line-height: 1.42857143em;
+  font-family: "marianneregular";
+  font-size: 1rem;
+  list-style: none;
+  color: rgba(34, 139, 204, 0.7) !important;
+  display: block;
+  width: 100%;
+  height: 48%;
+  object-fit: cover;
+}
+.main .content#content section .maincontent #pvaccueil li.content a.pv .pv-title {
+  -webkit-text-size-adjust: 100%;
+  --mediabox-sidebar-width: 25rem;
+  --mediabox-sidebar-height: calc(5rem + 20%);
+  --mediabox-sidebar-close-size: 2rem;
+  --minical-border-color: #ccc;
+  --minical-active-bg: #f3d17a;
+  --minical-active-color: #333;
+  --minical-active-border-color: transparent;
+  --minical-active-bg-hover: #deba5d;
+  --minical-border-dark-color: #999;
+  --minical-day-disabled-color: #999;
+  --minical-calendrier-couleur6-bg: #DBB8DC;
+  --minical-calendrier-couleur6-bg-hover: #cd9fce;
+  --minical-calendrier-couleur6-color: #636;
+  list-style: none;
+  display: block;
+  margin: 0;
+  padding: 0;
+  text-rendering: optimizelegibility;
+  font-weight: 700;
+  text-shadow: unset;
+  font-size: 1.3em !important;
+  line-height: 1em;
+  margin-bottom: 5px;
+  font-family: "Roboto Condensed", sans-serif !important;
+  color: #666;
+}
+.main .content#content section .maincontent #pvaccueil li.content a.pv .pv-txt {
+  -webkit-text-size-adjust: 100%;
+  --mediabox-sidebar-width: 25rem;
+  --mediabox-sidebar-height: calc(5rem + 20%);
+  --mediabox-sidebar-close-size: 2rem;
+  --minical-border-color: #ccc;
+  --minical-active-bg: #f3d17a;
+  --minical-active-color: #333;
+  --minical-active-border-color: transparent;
+  --minical-active-bg-hover: #deba5d;
+  --minical-border-dark-color: #999;
+  --minical-day-disabled-color: #999;
+  --minical-calendrier-couleur6-bg: #DBB8DC;
+  --minical-calendrier-couleur6-bg-hover: #cd9fce;
+  --minical-calendrier-couleur6-color: #636;
+  font-family: "marianneregular";
+  list-style: none;
+  font-weight: normal;
+  color: #333;
+  font-size: 0.9em !important;
+  line-height: 1.2em !important;
 }
 
-.footer {
-  text-align: center;
-  background-color: rgba(69, 0, 158, 0.8980392157);
+@media (min-width: 768px) and (max-width: 979px) {
+  #pvaccueil li:nth-child(odd) {
+    margin-right: 6px;
+  }
+}
+#pvaccueil li:nth-child(odd) {
+  margin-right: 10px;
+}
+
+@media (min-width: 768px) and (max-width: 979px) {
+  #pvaccueil li {
+    Height: 280px;
+  }
+}
+@media (min-width: 768px) and (max-width: 979px) {
+  #pvaccueil li {
+    width: 48%;
+    height: 240px;
+  }
+}
+@media (min-width: 768px) and (max-width: 979px) {
+  #pvaccueil .pv-txt {
+    font-size: 0.9em !important;
+    line-height: 1.2em !important;
+  }
+}
+@media (max-width: 1000px) {
+  .heroinfos {
+    padding: 0 1em 2em;
+    margin-bottom: 0;
+  }
+  .heroinfos .wellcom {
+    font-size: 1.8rem !important;
+  }
+  .heroinfos .info-collège {
+    margin: 0;
+    padding: 0;
+  }
+}
+@media (max-width: 768px) {
+  .heroinfos {
+    padding: 0 1em 2em;
+    margin-bottom: 0;
+  }
+  .heroinfos .wellcom {
+    font-size: 1.4rem !important;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  .heroinfos .info-collège {
+    margin: 0;
+    padding: 0;
+    font-size: 1rem;
+  }
 }
 @media (max-width: 768px) {
   .bandeau_complet {
@@ -101,23 +363,6 @@
   }
   .herologo {
     min-width: 100%;
-  }
-}
-@media (max-width: 1000px) {
-  .heroinfo {
-    padding: 0 1em 2em;
-  }
-  .heroinfo .welcom {
-    font-size: 1.4rem;
-  }
-}
-@media (max-width: 800px) {
-  .main {
-    flex-direction: column;
-  }
-  .main .content,
-  .main .side {
-    width: 100%;
   }
 }
 

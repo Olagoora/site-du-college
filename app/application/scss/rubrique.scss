@@ -1,0 +1,323 @@
+@use "variables" as vars;
+@use "mixins" as *;
+
+
+.rubrique-page {
+    width: 100%;
+}
+
+// ============================================================
+// FIL D'ARIANE
+// ============================================================
+
+.breadcrumb {
+    margin-bottom: 20px;
+
+    font-size: 14px;
+    color: #777;
+
+
+    a {
+        color: #5aa6d8;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+
+    .breadcrumb-current {
+        color: #555;
+        font-style: italic;
+    }
+}
+
+
+// ============================================================
+// TITRE
+// ============================================================
+
+.rubrique-title {
+    margin: 0;
+
+    font-size: 38px;
+    font-weight: 700;
+
+    color: #4a4a4a;
+
+    text-transform: uppercase;
+}
+
+
+// ============================================================
+// BLOC DES ENFANTS
+// ============================================================
+
+.rubrique-children {
+    margin-top: 25px;
+    padding: 22px 25px 28px;
+
+    background: #fff;
+
+    border: 1px solid #ddd;
+    border-right: 4px solid #ccc;
+
+
+    // --------------------------------------------------------
+    // TITRE DU BLOC
+    // --------------------------------------------------------
+
+    h2 {
+        margin: 0 0 20px;
+
+        font-size: 20px;
+        font-weight: 700;
+
+        color: #0074b8;
+
+        text-transform: uppercase;
+    }
+
+
+    // --------------------------------------------------------
+    // ICÔNE
+    // --------------------------------------------------------
+
+    .rubrique-icon {
+        display: inline-block;
+
+        margin-right: 8px;
+
+        font-size: 22px;
+    }
+
+
+    // --------------------------------------------------------
+    // LISTE
+    // --------------------------------------------------------
+
+    .rubrique-list {
+        list-style: none;
+
+        margin: 0;
+        padding: 0 0 0 40px;
+
+
+        // ----------------------------------------------------
+        // ÉLÉMENT
+        // ----------------------------------------------------
+
+        li {
+            position: relative;
+
+            margin: 10px 0;
+            padding-left: 15px;
+
+
+            // ------------------------------------------------
+            // PETITE FLÈCHE
+            // ------------------------------------------------
+
+            &::before {
+                content: "›";
+
+                position: absolute;
+                left: 0;
+
+                color: #bbb;
+
+                font-size: 25px;
+                line-height: 18px;
+            }
+
+
+            // ------------------------------------------------
+            // LIEN
+            // ------------------------------------------------
+
+            a {
+                color: #5aa6d8;
+
+                text-decoration: none;
+
+                font-size: 18px;
+
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+}
+
+section {
+    
+    margin-top: 30px;
+
+}
+
+article {
+    margin-bottom: 30px;
+    padding: 25px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-right: 4px solid #ccc;
+
+    .content-title {
+        margin: 0 0 20px;
+        font-size: 25px;
+        font-weight: 700;
+        color: #4a4a4a;
+    }
+
+    .content-image {
+        margin-bottom: 20px;
+
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+    }
+
+    .content-text {
+        font-size: 17px;
+        line-height: 1.7;
+        color: #444;
+    }
+
+    .content-link {
+        margin-top: 20px;
+
+        a {
+            color: #5aa6d8;
+            text-decoration: none;
+            font-weight: 600;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+};
+
+dialog {
+    .content-title {
+        margin: 0 0 20px;
+        font-size: 25px;
+        font-weight: 700;
+        color: #4a4a4a;
+    }
+
+    .content-image {
+        margin-bottom: 20px;
+
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+    }
+
+    .content-text {
+        font-size: 17px;
+        line-height: 1.7;
+        color: #444;
+    }
+}
+
+.content-admin {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+#content-create-form {
+    margin: 15px;
+}
+
+.content-admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+
+    .content-admin {
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+}
+
+.content-delete-button {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #c62828;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+
+    &:hover {
+        background: #a91f1f;
+    }
+}
+
+.content-update-button {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #1926d4;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+
+    &:hover {
+        background: #151fb8;
+    }
+}
+
+.content-create-button {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #3ed419;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    align-items: center;
+
+    &:hover {
+        background: #2ebc15;
+    }
+}
+
+.content-item {
+    cursor: pointer;
+}
+
+.conteneur-lien {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.conteneur-lien iframe {
+    display: block;
+    width: 100%;
+    height: 700px;
+    border: none;
+}
+
+.conteneur-lien button {
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.conteneur-lien[hidden] {
+    display: none;
+}

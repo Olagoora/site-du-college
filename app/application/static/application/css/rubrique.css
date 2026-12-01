@@ -2,59 +2,62 @@
 .rubrique-page {
   width: 100%;
 }
-.rubrique-page .breadcrumb {
+
+.breadcrumb {
   margin-bottom: 20px;
   font-size: 14px;
   color: #777;
 }
-.rubrique-page .breadcrumb a {
+.breadcrumb a {
   color: #5aa6d8;
   text-decoration: none;
 }
-.rubrique-page .breadcrumb a:hover {
+.breadcrumb a:hover {
   text-decoration: underline;
 }
-.rubrique-page .breadcrumb .breadcrumb-current {
+.breadcrumb .breadcrumb-current {
   color: #555;
   font-style: italic;
 }
-.rubrique-page .rubrique-title {
+
+.rubrique-title {
   margin: 0;
   font-size: 38px;
   font-weight: 700;
   color: #4a4a4a;
   text-transform: uppercase;
 }
-.rubrique-page .rubrique-children {
+
+.rubrique-children {
   margin-top: 25px;
   padding: 22px 25px 28px;
   background: #fff;
   border: 1px solid #ddd;
   border-right: 4px solid #ccc;
 }
-.rubrique-page .rubrique-children h2 {
+.rubrique-children h2 {
   margin: 0 0 20px;
   font-size: 20px;
   font-weight: 700;
   color: #0074b8;
   text-transform: uppercase;
 }
-.rubrique-page .rubrique-children .rubrique-icon {
+.rubrique-children .rubrique-icon {
   display: inline-block;
   margin-right: 8px;
   font-size: 22px;
 }
-.rubrique-page .rubrique-children .rubrique-list {
+.rubrique-children .rubrique-list {
   list-style: none;
   margin: 0;
   padding: 0 0 0 40px;
 }
-.rubrique-page .rubrique-children .rubrique-list li {
+.rubrique-children .rubrique-list li {
   position: relative;
   margin: 10px 0;
   padding-left: 15px;
 }
-.rubrique-page .rubrique-children .rubrique-list li::before {
+.rubrique-children .rubrique-list li::before {
   content: "›";
   position: absolute;
   left: 0;
@@ -62,60 +65,100 @@
   font-size: 25px;
   line-height: 18px;
 }
-.rubrique-page .rubrique-children .rubrique-list li a {
+.rubrique-children .rubrique-list li a {
   color: #5aa6d8;
   text-decoration: none;
   font-size: 18px;
 }
-.rubrique-page .rubrique-children .rubrique-list li a:hover {
+.rubrique-children .rubrique-list li a:hover {
   text-decoration: underline;
 }
 
-.rubrique-content {
+section {
   margin-top: 30px;
 }
-.rubrique-content .content-item {
+
+article {
   margin-bottom: 30px;
   padding: 25px;
   background: #fff;
   border: 1px solid #ddd;
   border-right: 4px solid #ccc;
 }
-.rubrique-content .content-item .content-title {
+article .content-title {
   margin: 0 0 20px;
   font-size: 25px;
   font-weight: 700;
   color: #4a4a4a;
 }
-.rubrique-content .content-item .content-image {
+article .content-image {
   margin-bottom: 20px;
 }
-.rubrique-content .content-item .content-image img {
+article .content-image img {
   display: block;
   max-width: 100%;
   height: auto;
 }
-.rubrique-content .content-item .content-text {
+article .content-text {
   font-size: 17px;
   line-height: 1.7;
   color: #444;
 }
-.rubrique-content .content-item .content-link {
+article .content-link {
   margin-top: 20px;
 }
-.rubrique-content .content-item .content-link a {
+article .content-link a {
   color: #5aa6d8;
   text-decoration: none;
   font-weight: 600;
 }
-.rubrique-content .content-item .content-link a:hover {
+article .content-link a:hover {
   text-decoration: underline;
+}
+
+dialog .content-title {
+  margin: 0 0 20px;
+  font-size: 25px;
+  font-weight: 700;
+  color: #4a4a4a;
+}
+dialog .content-image {
+  margin-bottom: 20px;
+}
+dialog .content-image img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+dialog .content-text {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #444;
 }
 
 .content-admin {
   margin-top: 20px;
   padding-top: 15px;
   border-top: 1px solid #eee;
+}
+
+#content-create-form {
+  margin: 15px;
+}
+
+.content-admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+.content-admin-actions .content-admin {
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 .content-delete-button {
@@ -129,6 +172,58 @@
 }
 .content-delete-button:hover {
   background: #a91f1f;
+}
+
+.content-update-button {
+  display: inline-block;
+  padding: 8px 14px;
+  background: #1926d4;
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+.content-update-button:hover {
+  background: #151fb8;
+}
+
+.content-create-button {
+  display: inline-block;
+  padding: 8px 14px;
+  background: #3ed419;
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  align-items: center;
+}
+.content-create-button:hover {
+  background: #2ebc15;
+}
+
+.content-item {
+  cursor: pointer;
+}
+
+.conteneur-lien {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.conteneur-lien iframe {
+  display: block;
+  width: 100%;
+  height: 700px;
+  border: none;
+}
+
+.conteneur-lien button {
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.conteneur-lien[hidden] {
+  display: none;
 }
 
 /*# sourceMappingURL=rubrique.css.map */

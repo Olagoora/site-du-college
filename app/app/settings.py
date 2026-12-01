@@ -63,6 +63,9 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+
+                # Menu dynamique sur toutes les pages
+                "application.context_processors.menu_context",
             ],
         },
     },
@@ -75,7 +78,7 @@ WSGI_APPLICATION = 'app.wsgi.application'
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
 DATABASES = {
-    "default": {
+    "content": {
         "ENGINE": "django.db.backends.mysql",
         "NAME": "college_content",
         "USER": "college",
@@ -87,7 +90,7 @@ DATABASES = {
         },
     },
 
-    "dynamic": {
+    "default": {
         "ENGINE": "django.db.backends.mysql",
         "NAME": "college_dynamic",
         "USER": "college",
@@ -154,3 +157,6 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "uploads"

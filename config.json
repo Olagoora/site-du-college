@@ -1,0 +1,39 @@
+{
+  "Version": 2,
+  "Areas": [
+    {
+      "Name": "application",
+      "Prefix": "application",
+      "Files": {
+        "html": "app\\application\\templates\\application",
+        "scss": "app\\application\\scss",
+        "css": "",
+        "ts": "src\\application",
+        "tsx": ""
+      },
+      "ScssOutput": "app\\application\\static\\application\\css",
+      "JavaScriptOutput": "app\\application\\static\\application\\js",
+      "TypeScriptOptions": [
+        "--ignoreConfig", "--target", "ES2023", "--lib", "DOM,ES2023", "--skipLibCheck",
+        "--module", "ESNext", "--moduleResolution", "bundler", "--jsx", "react-jsx"
+      ]
+    },
+    {
+      "Name": "form",
+      "Prefix": "form",
+      "Files": {
+        "html": "app\\form\\templates\\form",
+        "scss": "app\\form\\scss",
+        "css": "",
+        "ts": "src\\form",
+        "tsx": ""
+      },
+      "ScssOutput": "app\\form\\static\\form\\css",
+      "JavaScriptOutput": "app\\form\\static\\form\\js",
+      "TypeScriptOptions": [
+        "--ignoreConfig", "--target", "ES2023", "--lib", "DOM,ES2023", "--skipLibCheck",
+        "--module", "ESNext", "--moduleResolution", "bundler", "--jsx", "react-jsx"
+      ]
+    }
+  ]
+}

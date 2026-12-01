@@ -1,0 +1,1 @@
+// Script : imported\article.ts

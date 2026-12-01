@@ -1,3 +1,17 @@
+.intro {
+  text-align: center;
+}
 
+.progresse .hiden {
+  display: none;
+}
+.result .no-result {
+  color: rgb(109, 75, 75);
+}
+.result .no-result span {
+  color: darkgray;
+  text-align: center;
+  font-size: 100px;
+}
 
 /*# sourceMappingURL=find.css.map */

@@ -1,0 +1,43 @@
+{% extends "application/base.html" %}
+{% load static %}
+
+{% block head %}
+    <title>Création de le page</title>
+    <link rel="stylesheet" href="{% static "form/css/page.css" %}">
+{% endblock %}
+
+{% block content %}
+
+<section>
+    <article class="form-page">
+        <div class="form-header">
+            <h1 class="title">Création de la page</h1>
+        </div>
+        
+        <form 
+        method="post"
+        class="content-form"
+        enctype="multipart/form-data"
+        >
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="{{ form.title.id_for_label }}">Titre</label>
+                
+                {{ form.title }}
+
+                {{ form.title.errors }}
+            </div>
+
+            <div class="form-group content">
+                <label for="{{ form.content.id_for_label }}">Contenu</label>
+                
+                {{ form.content }}
+
+                {{ form.content.errors }}
+            </div>
+        </form>
+    </article>
+</section>
+
+{% endblock %}

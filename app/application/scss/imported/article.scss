@@ -1,0 +1,145 @@
+@use "../variables" as vars;
+@use "../mixins" as *;
+
+
+article {
+    margin-bottom: 30px;
+    padding: 25px;
+    margin: 25px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-right: 4px solid #ccc;
+    @include boxshadow;
+    // @include a-cote(12px);
+
+    .content-title {
+        margin: 0 0 20px;
+        font-size: 25px;
+        font-weight: 700;
+        color: #4a4a4a;
+    }
+
+    .content-image {
+        margin-bottom: 20px;
+
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+    }
+
+    .content-text {
+        font-size: 17px;
+        line-height: 1.7;
+        color: #444;
+    }
+
+    .content-link {
+        margin-top: 20px;
+
+        a {
+            color: #5aa6d8;
+            text-decoration: none;
+            font-weight: 600;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+dialog {
+    .content-title {
+        margin: 0 0 20px;
+        font-size: 25px;
+        font-weight: 700;
+        color: #4a4a4a;
+    }
+
+    .content-image {
+        margin-bottom: 20px;
+
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+    }
+
+    .content-text {
+        font-size: 17px;
+        line-height: 1.7;
+        color: #444;
+    }
+}
+
+.content-admin {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+#content-create-form {
+    margin: 15px;
+}
+
+.content-admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+
+    .content-admin {
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+}
+
+.content-delete-button {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #c62828;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+
+    &:hover {
+        background: #a91f1f;
+    }
+}
+
+.content-update-button {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #1926d4;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+
+    &:hover {
+        background: #151fb8;
+    }
+}
+
+.content-create-button {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #3ed419;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    align-items: center;
+
+    &:hover {
+        background: #2ebc15;
+    }
+}

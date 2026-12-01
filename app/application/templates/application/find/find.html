@@ -1,2 +1,82 @@
-{% extends "application/base.html" %}
-{% load static %}
+{% extends "application/base.html" %} 
+{% load static %} 
+
+{% block head %}
+<title>Recherche de {{ find }}</title>
+<link rel="stylesheet" href="{% static 'application/css/find/find.css' %}" />
+<link rel="stylesheet" href="{% static 'application/css/rubrique.css' %}" />
+{% endblock %} 
+
+{% block js %}
+<script defer src="{% static 'application/js/confirm_delete.js' %}"></script>
+<script defer src="{% static 'application/js/rubrique-links.js' %}"></script>
+{% endblock %} 
+
+{% block hero %} 
+
+{% include "application/imported/recherche.html" %}
+
+{% endblock %} 
+
+{% block content %}
+<div class="introduction">
+    <h1 class="intro">Resultats de recherche pour "{{ find }}"</h1>
+
+    {% if result %}
+    <p class="intro">Nous avons trouvé {{ result|length }} résultat(s) pour votre recherche.</p>
+    {% endif %}
+</div>
+<section class="result">
+    {% if progress %}
+    <div class="progresse">
+        <progress class="progress" progress="40"></progress>
+    </div>
+    {% endif %}
+
+    {% for item in result %}
+        {% if item.type == "content" %}
+
+        {% include "application/imported/article.html" with item=item.article %}
+
+        {% elif item.type == "menu" or item.type == "rubrique" or item.type == "navigation" or item.type == "sousnavigation" %}
+            
+        <article 
+          class="content-item search-structure-item {{ item.type }}"
+          onclick="if (!event.target.closest('a, button, form')) {
+              window.location.href = '{% url 'spip' item.id %}';
+          }"
+        >
+            <p class="content-text">{{ item.type }}</p>
+            <h2 class="content-title">
+                <a href="{% url 'spip' item.id %}">{{ item.title }}</a>
+            </h2>
+        </article>
+        
+        {% comment %} {% elif item.type == "page" %}
+        <article 
+          class="content-item item-page"
+          onclick="if (!event.target.closest('a, button, form')) {
+        window.location.href = '{% url 'page' %}?id={{ item.id }}';
+    }"
+        > {% endcomment %}
+
+        {% endif %}
+    
+    {% empty %}
+        <p class="no-result">
+            <span id="404">404</span><br class="br">Desolé, nous avons trouvé aucun résultat pour "{{ find }}".
+        </p>
+    {% endfor %}
+</section>
+
+<dialog id="confirmation" aria-labelledby="confirmation-title">
+    <p id="confirmation-title">Confirmer la suppression de :</p>
+    <div id="preview-rubrique" class="previewrubrique"></div>
+    <div class="dialog-actions">
+        <form method="dialog">
+        <button type="submit">Annuler</button>
+        </form>
+        <button type="button" id="confirm-delete">Supprimer</button>
+    </div>
+</dialog>
+{% endblock %}

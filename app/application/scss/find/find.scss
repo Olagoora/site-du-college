@@ -1,0 +1,28 @@
+@use "../variables" as vars;
+@use "../mixins" as *;
+
+.intro {
+    text-align: center;
+}
+
+.progresse {
+    .hiden {
+        display: none;
+    }
+    .progress {
+        
+    }
+}
+
+.result {
+
+    .no-result {
+        color:rgb(109, 75, 75);
+
+        span {
+            color: darkgray;
+            text-align: center;
+            font-size: 100px;
+        }
+    }
+}

@@ -1,5 +1,8 @@
 from django.shortcuts import get_object_or_404, render
 from django.http import Http404
+import re
+
+from django.db.models import Case, IntegerField, Q, Value, When
 from .models import (
     Menu,
     Rubrique,
@@ -141,19 +144,116 @@ from .models import (
 # ]
 
 def recherche(request):
-    recherche = request.GET.get("recherche", "")
+    recherche = request.GET.get("recherche", "").strip()
+    mots = list(dict.fromkeys(re.findall(r"[^\W_]+", recherche, flags=re.UNICODE)))
+
+    result = []
+
+    if mots:
+        # Tous les mots saisis doivent apparaitre dans le meme resultat.
+        # Cela evite qu'une recherche longue retourne des articles pour un simple
+        # mot courant comme "de" ou "un".
+        correspondance = Q()
+        correspondance_menu = Q()
+        correspondance_rubrique = Q()
+        pertinence = Value(0, output_field=IntegerField())
+
+        for mot in mots:
+            correspondance &= (
+                Q(title__icontains=mot)
+                | Q(content__icontains=mot)
+            )
+            correspondance_menu &= Q(nom__icontains=mot)
+            correspondance_rubrique &= Q(nom__icontains=mot)
+
+            pertinence += Case(
+                When(title__icontains=mot, then=Value(5)),
+                default=Value(0),
+                output_field=IntegerField(),
+            )
+            pertinence += Case(
+                When(content__icontains=mot, then=Value(1)),
+                default=Value(0),
+                output_field=IntegerField(),
+            )
+
+        pertinence += Case(
+            When(title__iexact=recherche, then=Value(20)),
+            default=Value(0),
+            output_field=IntegerField(),
+        )
+        pertinence += Case(
+            When(title__icontains=recherche, then=Value(5)),
+            default=Value(0),
+            output_field=IntegerField(),
+        )
+
+        articles = (
+            Content.objects.using("default")
+            .filter(correspondance)
+            .annotate(pertinence=pertinence)
+            .order_by("-pertinence", "-le", "-id")
+        )
+        menus = (
+            Menu.objects.using("default")
+            .filter(correspondance_menu, actif=True)
+            .order_by("ordre", "nom", "id")
+        )
+        rubriques = (
+            Rubrique.objects.using("default")
+            .filter(correspondance_rubrique, actif=True)
+            .select_related("menu")
+            .order_by("ordre", "nom", "id")
+        )
+
+        for menu in menus:
+            result.append({
+                "type": "menu",
+                "source": "structure",
+                "id": menu.id,
+                "title": menu.nom,
+                "score": 10 if recherche.casefold() in menu.nom.casefold() else 0,
+            })
+
+        for rubrique in rubriques:
+            result.append({
+                "type": "rubrique",
+                "source": "structure",
+                "id": rubrique.id,
+                "title": rubrique.nom,
+                "parent": rubrique.menu.nom,
+                "score": 10 if recherche.casefold() in rubrique.nom.casefold() else 0,
+            })
+
+        for article in articles:
+            result.append({
+                # Content.type peut valoir "content", "rubrique", "page", etc.
+                # La cle "source" distingue ces articles des Rubrique du menu.
+                "type": article.type or "content",
+                "source": "content",
+                "id": article.id,
+                "title": article.title,
+                "article": article,
+                "score": article.pertinence,
+            })
+
+        # Le tri est stable : les articles gardent leur ordre de pertinence puis
+        # de date, et les correspondances exactes des noms remontent en premier.
+        result.sort(key=lambda item: item["score"], reverse=True)
 
     return render(
         request,
         "application/find/find.html",
         {
-            "recherche": recherche,
+            "find": recherche,
+            "result": result,
+            "progress": False,
         }
     )
 
 def get_menu_items():
     menus = (
-        Menu.objects.using("dynamic")
+        Menu.objects.using("default")
         .filter(actif=True)
         .prefetch_related(
             "rubriques__navigations__sous_navigations"
@@ -221,18 +321,38 @@ def menu(request):
 
 def home(request):
     menu_items = get_menu_items()
+    articles = Content.objects.using("default").order_by("-le")
+    content = [
+        {
+            "title": "Titre",
+            "content": "blabmabma",
+            "img": "",
+            "lien": "recherche",
+            "id": 64,
+        },
+        {
+            "title": "",
+            "content": "",
+            "img": "",
+            "lien": "",
+            "id": 54,
+        },
+    ]
 
     return render(
         request,
         "application/home.html",
         {
             "menu_items": menu_items,
+            "content": content,
+            "articles": articles,
         },
+
     )
 
 def rubrique(request, id):
     rubrique = get_object_or_404(
-        Rubrique.objects.using("dynamic"),
+        Rubrique.objects.using("default").order_by('-le'),
         id=id,
         actif=True,
     )
@@ -246,9 +366,9 @@ def rubrique(request, id):
 def build_content_data(rubrique):
     contents = (
         Content.objects
-        .using("dynamic")
+        .using("default")
         .filter(rubrique=rubrique)
-        .order_by("id")
+        .order_by("-le")
     )
 
     return [
@@ -257,8 +377,9 @@ def build_content_data(rubrique):
             "title": item.title,
             "content": item.content,
             "img": item.img,
-            "lien": item.lien,
             "type": item.type,
+            "le": item.le,
+            # "user": item.user,
         }
         for item in contents
     ]
@@ -271,7 +392,7 @@ def build_navigation_data(navigation):
 
     sous_navigations = (
         SousNavigation.objects
-        .using("dynamic")
+        .using("default")
         .filter(
             navigation=navigation,
             actif=True,
@@ -300,7 +421,7 @@ def build_navigation_data(navigation):
 def build_rubrique_data(rubrique):
     navigations = (
         Navigation.objects
-        .using("dynamic")
+        .using("default")
         .filter(rubrique=rubrique, actif=True)
         .order_by("ordre", "id")
     )
@@ -331,7 +452,7 @@ def build_menu_data(menu):
 
     rubriques = (
         Rubrique.objects
-        .using("dynamic")
+        .using("default")
         .filter(
             menu=menu,
             actif=True,
@@ -365,6 +486,8 @@ def spip(request, id):
     Le contenu est toujours séparé de children.
     """
 
+    menu_items = get_menu_items()
+
     element = None
     structure = None
     type_element = None
@@ -376,7 +499,7 @@ def spip(request, id):
     try:
         menu = (
             Menu.objects
-            .using("dynamic")
+            .using("default")
             .get(
                 id=id,
                 actif=True,
@@ -396,7 +519,7 @@ def spip(request, id):
         try:
             rubrique = (
                 Rubrique.objects
-                .using("dynamic")
+                .using("default")
                 .select_related("menu")
                 .get(
                     id=id,
@@ -417,7 +540,7 @@ def spip(request, id):
             try:
                 navigation = (
                     Navigation.objects
-                    .using("dynamic")
+                    .using("default")
                     .select_related("rubrique")
                     .get(
                         id=id,
@@ -438,7 +561,7 @@ def spip(request, id):
                 try:
                     sous_navigation = (
                         SousNavigation.objects
-                        .using("dynamic")
+                        .using("default")
                         .select_related("navigation")
                         .get(
                             id=id,
@@ -490,6 +613,23 @@ def spip(request, id):
         request,
         "application/rubrique.html",
         context,
+    )
+
+def spipage(request):
+    article_id =  request.GET.get("id")
+
+    article = get_object_or_404(
+        Content.objects.using("default"),
+        pk=article_id,
+    )
+
+    return render(
+        request, 
+        "application/spip.html",
+        {
+            "id": article_id,
+            "item": article,
+        }
     )
 
 def base(request):

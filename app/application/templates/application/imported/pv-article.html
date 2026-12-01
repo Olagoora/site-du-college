@@ -1,0 +1,86 @@
+<article 
+    class="content-item"
+    {% comment %} 
+    {% if item.lien %}
+    data-lien="{% url 'page' id=item.id %}"
+    role="link"
+    tabindex="0"
+    {% endif %} 
+    {% endcomment %}
+    onclick="if (!event.target.closest('a, button, form')) {
+        window.location.href = '{% url 'page' %}?id={{ item.id }}';
+    }"
+>
+    <div class="hero">
+        <p class="date"><span></span>{{ item.le|date:"d F Y" }}</p>
+        <p class="user"><span></span>{{ item.user }}</p>
+    </div>
+
+    {% if item.img %}
+
+    <div class="pv-img">
+        {% if "http://" in item.img or "https://" in item.img %}
+        
+        <img src="{{ item.img }}" alt="{{ item.title }}" class="pv-log"/>
+        
+        {% else %}
+        
+        <img src="{{ item.img.url }}" alt="{{ item.title }}" class="pv-log"/>
+        
+        {% endif %}
+    </div>
+
+    {% endif %} 
+
+    {% if item.title %}
+
+    <h2 class="pv-title">
+        {{ item.title }}
+    </h2>
+    
+    {% endif %}
+
+    {% if item.content %}
+
+    <p class="pv-txt">
+        {{ item.content|safe }}
+    </p>
+    
+    {% endif %}
+    
+    <div class="previewrubrique" hidden>
+        <h2 class="content-title">{{ item.title }}</h2>
+        
+        {% if item.content %}
+        
+        <div class="content-text">{{ item.content|safe }}</div>
+        
+        {% endif %}
+    </div>
+
+    <div class="content-admin-actions">
+        {% comment %}{% if user.is_staff %}{% endcomment %}
+        <form
+            method="post"
+            action="{% url 'content_delete' id=item.id %}"
+            class="content-admin"
+            id="content-delete-form"
+        >
+            {% csrf_token %}
+            <button type="submit" class="content-delete-button">Supprimer</button>
+        </form>
+        {% comment %}{% endif %}{% endcomment %}
+
+        {% comment %}{% if user.is_staff %} {% endcomment %}
+        <form
+            method="get"
+            action="{% url 'content_update' id=item.id %}"
+            class="content-admin"
+            id="content-update-form"
+        >
+            {% csrf_token %}
+            <button type="submit" class="content-update-button">Modifier</button>
+        </form>
+        {% comment %}{% endif %}{% endcomment %}
+    </div>
+</article>

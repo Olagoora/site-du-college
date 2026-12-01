@@ -1,0 +1,355 @@
+{% extends "application/base.html" %}
+{% load static %}
+
+{% block head %}
+    <title>Ajouter un article</title>
+    <link rel="stylesheet" href="{% static 'application/style.css' %}">
+    <link rel="stylesheet" href="{% static 'application/css/side/menu.css' %}">
+    <link rel="stylesheet" href="{% static 'application/css/side/diapo.css' %}">
+    <link rel="stylesheet" href="{% static 'form/css/content_form.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="content-form-page">
+
+    <div class="content-form-header">
+
+        <h1>
+            Ajouter un contenu
+        </h1>
+
+        <p>
+            Créer une nouvelle actualité.
+        </p>
+
+    </div>
+
+
+    <form
+        method="post"
+        class="content-form"
+        enctype="multipart/form-data"
+    >
+
+        {% csrf_token %}
+
+
+        {% if form.non_field_errors %}
+
+            <div class="form-errors">
+
+                {{ form.non_field_errors }}
+
+            </div>
+
+        {% endif %}
+
+
+        <div class="form-group">
+
+            <label for="{{ form.rubrique.id_for_label }}">
+                Rubrique
+            </label>
+
+            {{ form.rubrique }}
+
+            {{ form.rubrique.errors }}
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="{{ form.title.id_for_label }}">
+                Titre
+            </label>
+
+            {{ form.title }}
+
+            {{ form.title.errors }}
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="{{ form.content.id_for_label }}">
+                Contenu
+            </label>
+
+            {{ form.content }}
+
+            {{ form.content.errors }}
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="{{ form.img.id_for_label }}">
+                Image
+            </label>
+
+            <section class="image-upload" id="upload-area-wrapper">
+                {{ form.img }}
+                
+                <div id="upload-area">
+                    <span class="image-picker preview-button">
+                        <label class="image-picker-button nobr" for="{{ form.img.id_for_label }}">
+                            Choisir une image
+                        </label>
+                        <span class="image-picker-name" id="image-picker-name">Aucune image sélectionnée</span>
+                    </span>
+
+                    <br>
+
+                    <span class="svg-secure" title="Votre fichier est sécurisé et protégé"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><ellipse cx="6" cy="8.4" fill="#e5e5e5" stroke="#666" stroke-width="2" rx="3.6" ry="4.4"></ellipse><path stroke="#666" stroke-width="6" d="M3 11h6v2H3z"></path><line y2="13" x2="6" y1="11" x1="6" stroke="#e9e9e9"></line></svg></span>
+                    <span class="preview-text">Déposez ou téléchargez votre fichier</span>
+                    <br>
+
+                    <input class="hide" type="file" id="preview-dialog-top">
+                    <div class="progress-bar-striped progress-bar active">
+                        <span class="airplane">✈</span>
+                        <span class="airnote"></span>
+                    </div>
+
+                    <div class="image-preview" id="image-preview" hidden>
+                        <img id="image-preview-img" alt="Aperçu de l’image sélectionnée">
+                        <button
+                            type="button"
+                            class="image-preview-remove"
+                            id="image-preview-remove"
+                            aria-label="Retirer l’image sélectionnée"
+                            title="Retirer l’image"
+                        >
+                            &times;
+                        </button>
+                    </div>
+                </div>
+
+            {{ form.img.errors }}
+
+            </section>
+
+            <div class="image-upload-zone" id="imageUploadZone">
+                <input
+                    type="file"
+                    name="img"
+                    id="id_img"
+                    accept="image/*"
+                    hidden
+                >
+
+                <div id="imagePlaceholder" class="image-placeholder">
+                    <span class="upload-icon">＋</span>
+                    <p>Dépose ton image ici</p>
+                    <span>ou clique pour parcourir tes fichiers</span>
+                </div>
+
+                <div id="imagePreviewContainer" class="image-preview-container" hidden>
+                    <img id="imagePreview" src="" alt="Aperçu de l'image">
+
+                    <button
+                        type="button"
+                        id="removeImage"
+                        class="remove-image"
+                        aria-label="Supprimer l'image"
+                    >×</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const input = document.getElementById("id_img");
+            const zone = document.getElementById("imageUploadZone");
+            const placeholder = document.getElementById("imagePlaceholder");
+            const previewContainer = document.getElementById("imagePreviewContainer");
+            const preview = document.getElementById("imagePreview");
+            const removeButton = document.getElementById("removeImage");
+
+            let previewUrl = null;
+
+            function showImage(file) {
+                if (!file || !file.type.startsWith("image/")) return;
+
+                if (previewUrl) {
+                    URL.revokeObjectURL(previewUrl);
+                }
+
+                previewUrl = URL.createObjectURL(file);
+                preview.src = previewUrl;
+
+                placeholder.hidden = true;
+                previewContainer.hidden = false;
+            }
+
+            function removeImage() {
+                input.value = "";
+                preview.src = "";
+
+                if (previewUrl) {
+                    URL.revokeObjectURL(previewUrl);
+                    previewUrl = null;
+                }
+
+                previewContainer.hidden = true;
+                placeholder.hidden = false;
+            }
+
+            zone.addEventListener("click", function (event) {
+                if (event.target.closest("#removeImage")) return;
+                input.click();
+            });
+
+            input.addEventListener("change", function () {
+                showImage(this.files[0]);
+            });
+
+            removeButton.addEventListener("click", function (event) {
+                event.stopPropagation();
+                removeImage();
+            });
+
+            zone.addEventListener("dragover", function (event) {
+                event.preventDefault();
+                zone.classList.add("drag-over");
+            });
+
+            zone.addEventListener("dragleave", function () {
+                zone.classList.remove("drag-over");
+            });
+
+            zone.addEventListener("drop", function (event) {
+                event.preventDefault();
+                zone.classList.remove("drag-over");
+
+                const file = event.dataTransfer.files[0];
+
+                if (file && file.type.startsWith("image/")) {
+                    const transfer = new DataTransfer();
+                    transfer.items.add(file);
+                    input.files = transfer.files;
+                    showImage(file);
+                }
+            });
+        });
+        </script>
+
+        <div class="form-group">
+
+            <label for="{{ form.date.id_for_label }}">
+                Date d'expiration
+            </label>
+
+            {{ form.date }}
+
+            {{ form.date.errors }}
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="{{ form.userselect.id_for_label }}">
+                Selectionnabiliter de l'utilisateur
+            </label>
+
+            {{ form.userselect|default:"True" }}
+
+            {{ form.userselect.errors }}
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="{{ form.lien.id_for_label }}" style="display: none;" hidden>
+                Lien
+            </label>
+
+            {{ form.lien }}
+
+            {{ form.lien.errors }}
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="{{ form.type.id_for_label }}">
+                Type
+            </label>
+
+            {{ form.type|default:"content" }}
+
+            {{ form.type.errors }}
+
+        </div>
+
+
+        <div class="form-actions">
+
+            <button
+                type="submit"
+                class="form-submit"
+            >
+                Ajouter le contenu
+            </button>
+
+            <a
+                href="/"
+                class="form-cancel"
+            >
+                Annuler
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+    (() => {
+        const input = document.getElementById("{{ form.img.id_for_label }}");
+        const preview = document.getElementById("image-preview");
+        const previewImage = document.getElementById("image-preview-img");
+        const removeButton = document.getElementById("image-preview-remove");
+        const fileName = document.getElementById("image-picker-name");
+
+        if (!input || !preview || !previewImage || !removeButton || !fileName) return;
+
+        let previewUrl = null;
+
+        const clearPreview = () => {
+            input.value = "";
+            previewImage.removeAttribute("src");
+            preview.hidden = true;
+            fileName.textContent = "Aucune image sélectionnée";
+
+            if (previewUrl) {
+                URL.revokeObjectURL(previewUrl);
+                previewUrl = null;
+            }
+        };
+
+        input.addEventListener("change", () => {
+            const file = input.files && input.files[0];
+
+            if (!file || !file.type.startsWith("image/")) {
+                clearPreview();
+                return;
+            }
+
+            if (previewUrl) URL.revokeObjectURL(previewUrl);
+
+            previewUrl = URL.createObjectURL(file);
+            previewImage.src = previewUrl;
+            preview.hidden = false;
+            fileName.textContent = file.name;
+        });
+
+        removeButton.addEventListener("click", clearPreview);
+    })();
+</script>
+
+{% endblock %}

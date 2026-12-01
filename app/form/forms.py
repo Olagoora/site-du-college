@@ -8,14 +8,7 @@ class ContentForm(forms.ModelForm):
     class Meta:
         model = Content
 
-        fields = [
-            "rubrique",
-            "title",
-            "content",
-            "img",
-            "lien",
-            "type",
-        ]
+        fields = "__all__"
 
         widgets = {
             "rubrique": forms.Select(
@@ -39,24 +32,39 @@ class ContentForm(forms.ModelForm):
                 }
             ),
 
-            "img": forms.TextInput(
+            "img": forms.ClearableFileInput(
                 attrs={
+                    "accept": "image/*",
                     "class": "form-control",
-                    "placeholder": "URL de l'image",
+                    "placeholder": "Image",
                 }
             ),
 
-            "lien": forms.TextInput(
+            "date": forms.DateInput(
+                attrs={
+                    "class": "form-control",
+                    "type": "date",
+                }
+            ),
+
+            "userselect": forms.CheckboxInput(
+                attrs={
+                    "class": "form-check-input",
+                }
+            ),
+
+            "lien": forms.HiddenInput(
                 attrs={
                     "class": "form-control",
                     "placeholder": "Lien",
                 }
             ),
 
-            "type": forms.TextInput(
+            "type": forms.Select(
                 attrs={
                     "class": "form-control",
-                    "placeholder": "content",
+                    "placeholder": "type",
+                    "style": "user-select: None",
                 }
             ),
         }
@@ -66,9 +74,9 @@ class ContentForm(forms.ModelForm):
 
         self.fields["rubrique"].queryset = (
             Rubrique.objects
-            .using("dynamic")
+            .using("default")
             .filter(actif=True)
-            .order_by("nom")
         )
 
-        self.fields["type"].initial = "content"
+        self.fields["type"].initial = Content.TYPE_CHOICES[1][0]
+        self.fields["type"].disabled = True

@@ -1,4 +1,4 @@
-from django.core.management.base import BaseCommand
+﻿from django.core.management.base import BaseCommand
 from django.db import transaction
 
 from application.models import (
@@ -15,7 +15,7 @@ class Command(BaseCommand):
         parser.add_argument(
             "--dry-run",
             action="store_true",
-            help="Affiche ce qui sera importé sans modifier la base.",
+            help="Affiche ce qui sera importÃ© sans modifier la base.",
         )
 
     def handle(self, *args, **options):
@@ -31,26 +31,26 @@ class Command(BaseCommand):
             },
             {
                 "id": 1,
-                "title": "L’ÉTABLISSEMENT",
+                "title": "Lâ€™Ã‰TABLISSEMENT",
                 "children": [
                     {
                         "id": 2,
                         "title": "FONCTIONNEMENT",
                         "children": [
-                            {"id": 77, "title": "Conseil d’administration"},
-                            {"id": 124, "title": "Règlement intérieur"},
-                            {"id": 78, "title": "Sécurité"},
+                            {"id": 77, "title": "Conseil dâ€™administration"},
+                            {"id": 124, "title": "RÃ¨glement intÃ©rieur"},
+                            {"id": 78, "title": "SÃ©curitÃ©"},
                         ],
                     },
                     {"id": 70, "title": "PERSONNELS"},
-                    {"id": 103, "title": "PROJET D’ETABLISSEMENT"},
+                    {"id": 103, "title": "PROJET Dâ€™ETABLISSEMENT"},
                     {"id": 118, "title": "SECTORISATION"},
                     {"id": 140, "title": "VISITE VIRTUELLE"},
                 ],
             },
             {
                 "id": 3,
-                "title": "PÉDAGOGIE",
+                "title": "PÃ‰DAGOGIE",
                 "children": [
                     {
                         "id": 12,
@@ -68,13 +68,13 @@ class Command(BaseCommand):
                     },
                     {
                         "id": 128,
-                        "title": "MATIÈRES DISCIPLINAIRES",
+                        "title": "MATIÃˆRES DISCIPLINAIRES",
                         "children": [
                             {"id": 67, "title": "Allemand"},
                             {"id": 91, "title": "Arts plastiques"},
                             {"id": 58, "title": "EPS"},
-                            {"id": 4, "title": "Français"},
-                            {"id": 5, "title": "Histoire-Géo"},
+                            {"id": 4, "title": "FranÃ§ais"},
+                            {"id": 5, "title": "Histoire-GÃ©o"},
                             {"id": 121, "title": "Italien"},
                             {"id": 7, "title": "Langues vivantes"},
                             {"id": 9, "title": "Physique Chimie"},
@@ -83,17 +83,17 @@ class Command(BaseCommand):
                     },
                     {
                         "id": 129,
-                        "title": "OPTIONS ET CLASSES À PROJET",
+                        "title": "OPTIONS ET CLASSES Ã€ PROJET",
                         "children": [
                             {"id": 154, "title": "Classe astronomie"},
                             {"id": 133, "title": "Classe bilangue anglais-allemand"},
                             {"id": 130, "title": "Classe Danse"},
-                            {"id": 132, "title": "Classe Défense et Sécurité Globale"},
-                            {"id": 141, "title": "Classe vélo"},
+                            {"id": 132, "title": "Classe DÃ©fense et SÃ©curitÃ© Globale"},
+                            {"id": 141, "title": "Classe vÃ©lo"},
                             {"id": 36, "title": "LCA - Latin"},
                             {"id": 126, "title": "Sciences expertes"},
                             {"id": 123, "title": "Section Sportive"},
-                            {"id": 125, "title": "Théâtre"},
+                            {"id": 125, "title": "ThÃ©Ã¢tre"},
                         ],
                     },
                     {"id": 156, "title": "PAS"},
@@ -110,14 +110,14 @@ class Command(BaseCommand):
             },
             {
                 "id": 84,
-                "title": "VIE AU COLLÈGE",
+                "title": "VIE AU COLLÃˆGE",
                 "children": [
                     {
                         "id": 116,
                         "title": "CLUBS & ATELIERS",
                         "children": [
                             {"id": 143, "title": "Club arts"},
-                            {"id": 145, "title": "Club échecs"},
+                            {"id": 145, "title": "Club Ã©checs"},
                             {"id": 152, "title": "Club jardin"},
                             {"id": 142, "title": "Club journal"},
                             {"id": 144, "title": "Club sciences"},
@@ -125,29 +125,29 @@ class Command(BaseCommand):
                     },
                     {
                         "id": 115,
-                        "title": "ENGAGEMENT DES ÉLÈVES ET VIE CITOYENNE",
+                        "title": "ENGAGEMENT DES Ã‰LÃˆVES ET VIE CITOYENNE",
                         "children": [
                             {"id": 135, "title": "Ambassadeurs culture"},
-                            {"id": 137, "title": "Cellule bien-être et santé mentale"},
+                            {"id": 137, "title": "Cellule bien-Ãªtre et santÃ© mentale"},
                             {"id": 134, "title": "Cellule pHARe"},
-                            {"id": 138, "title": "Conseil de la Vie Collégienne"},
-                            {"id": 136, "title": "Eco-délégués"},
-                            {"id": 147, "title": "Egalité Filles-Garçons"},
+                            {"id": 138, "title": "Conseil de la Vie CollÃ©gienne"},
+                            {"id": 136, "title": "Eco-dÃ©lÃ©guÃ©s"},
+                            {"id": 147, "title": "EgalitÃ© Filles-GarÃ§ons"},
                             {"id": 146, "title": "Radio Camus - les podcasts"},
                         ],
                     },
                     {
                         "id": 71,
-                        "title": "FÉDÈRATIONS DES PARENTS D’ÉLÈVES",
+                        "title": "FÃ‰DÃˆRATIONS DES PARENTS Dâ€™Ã‰LÃˆVES",
                         "children": [
                             {"id": 86, "title": "INFORMATIONS"},
                             {"id": 74, "title": "REUNIONS"},
                         ],
                     },
-                    {"id": 59, "title": "L’ASSOCIATION SPORTIVE"},
+                    {"id": 59, "title": "Lâ€™ASSOCIATION SPORTIVE"},
                     {"id": 15, "title": "LA DEMI-PENSION"},
                     {"id": 139, "title": "PARCOURS AVENIR"},
-                    {"id": 90, "title": "RENTRÉE SCOLAIRE"},
+                    {"id": 90, "title": "RENTRÃ‰E SCOLAIRE"},
                 ],
             },
         ]
@@ -185,16 +185,16 @@ class Command(BaseCommand):
             )
             return
 
-        with transaction.atomic(using="dynamic"):
+        with transaction.atomic(using="default"):
 
-            SousNavigation.objects.using("dynamic").all().delete()
-            Navigation.objects.using("dynamic").all().delete()
-            Rubrique.objects.using("dynamic").all().delete()
-            Menu.objects.using("dynamic").all().delete()
+            SousNavigation.objects.using("default").all().delete()
+            Navigation.objects.using("default").all().delete()
+            Rubrique.objects.using("default").all().delete()
+            Menu.objects.using("default").all().delete()
 
             for menu_index, menu_data in enumerate(menu_items):
 
-                menu = Menu.objects.using("dynamic").create(
+                menu = Menu.objects.using("default").create(
                     id=menu_data["id"],
                     nom=menu_data["title"],
                     slug=self.slugify(menu_data["title"]),
@@ -206,7 +206,7 @@ class Command(BaseCommand):
                     menu_data.get("children", [])
                 ):
 
-                    rubrique = Rubrique.objects.using("dynamic").create(
+                    rubrique = Rubrique.objects.using("default").create(
                         id=rubrique_data["id"],
                         menu=menu,
                         nom=rubrique_data["title"],
@@ -219,7 +219,7 @@ class Command(BaseCommand):
                         rubrique_data.get("children", [])
                     ):
 
-                        Navigation.objects.using("dynamic").create(
+                        Navigation.objects.using("default").create(
                             id=navigation_data["id"],
                             rubrique=rubrique,
                             nom=navigation_data["title"],
@@ -230,7 +230,7 @@ class Command(BaseCommand):
 
         self.stdout.write(
             self.style.SUCCESS(
-                "Menu importé avec succès dans college_dynamic."
+                "Menu importÃ© avec succÃ¨s dans college_dynamic."
             )
         )
 
