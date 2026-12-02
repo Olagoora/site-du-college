@@ -1,5 +1,11 @@
 # Site du collège Albert Camus
 
+[![Repo](https://img.shields.io/badge/github-repo-blue?style=plastic&logo=github
++)](https://github.com/Olagoora/site-du-college.git)
+[![Feature Requests](https://img.shields.io/github/issues/Olagoora/site-du-college/feature-request.svg)](https://github.com/Olagoora/site-du-college/issues?q=is%3Aopen+is%3Aissue+label%3Afeature-request+sort%3Areactions-%2B1-desc)
+[![Bugs](https://img.shields.io/github/issues/Olagoora/site-du-college/bug.svg)](https://github.com/Olagoora/site-du-college/issues?utf8=✓&q=is%3Aissue+is%3Aopen+label%3Abug)
+[![GitHub Discussions](https://img.shields.io/github/discussions/Olagoora/site-du-college)](https://github.com/Olagoora/site-du-college/discussions)
+
 Projet de site web avec une partie Django pour le site du collège et un petit front React/Vite présent à la racine du dépôt.
 
 ## Organisation
