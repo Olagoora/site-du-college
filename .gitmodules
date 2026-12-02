@@ -1,0 +1,3 @@
+[submodule "practical"]
+	path = practical
+	url = https://github.com/Olagoora/practical.git

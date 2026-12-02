@@ -1,0 +1,71 @@
+# Git normalizes text files to LF in the repository. EditorConfig (below)
+# sets UTF-8 for editors; .gitattributes controls line endings, not encoding.
+
+# Common source and configuration files (also enables useful diff handling).
+*.py text diff=python
+*.pyi text diff=python
+*.html text diff=html linguist-language=html
+*.htm text diff=html
+*.css text diff=css linguist-language=scss
+*.scss text diff=css linguist-language=scss
+*.sass text diff=css linguist-language=scss
+*.js text diff=javascript linguist-language=javascript
+*.jsx text diff=javascript linguist-language=react
+*.mjs text diff=javascript linguist-language=javascript
+*.cjs text diff=javascript linguist-language=javascript
+*.ts text diff=typescript linguist-language=typescript
+*.tsx text diff=typescript linguist-language=typescript
+*.json text
+*.jsonctext
+*.map text
+*.md text
+*.txt text
+*.xml text
+*.svg text
+*.yml text
+*.yaml text
+*.toml text
+*.ini text
+*.cfg text
+*.sql text linguist-language=sql
+*.sh text eol=lf
+*.env.example text
+# Windows command scripts keep CRLF in the working tree. Windows PowerShell
+# 5.1's UTF-8 BOM preference is configured in .editorconfig.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+# Binary assets and generated database/package files must never be line-ending converted.
+*.png      binary
+*.jpg      binary
+*.jpeg     binary
+*.gif      binary
+*.webp     binary
+*.avif     binary
+*.ico      binary
+*.bmp      binary
+*.tif      binary
+*.tiff     binary
+*.pdf      binary
+*.zip      binary
+*.gz       binary
+*.7z       binary
+*.rar      binary
+*.woff     binary
+*.woff2    binary
+*.ttf      binary
+*.otf      binary
+*.eot      binary
+*.mp3      binary
+*.wav      binary
+*.ogg      binary
+*.mp4      binary
+*.webm     binary
+*.sqlite3  binary
+*.db       binary
+*.pyc      binary
+*.pyd      binary
+*.dll      binary
+*.exe      binary
+*.so       binary
+*.bin      binary

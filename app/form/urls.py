@@ -3,11 +3,11 @@ from . import views
 
 # Create your urls here
 urlpatterns = [
-    path(
-        "",
-        views.home,
-        name="home",
-    ),
+    # path(
+    #     "",
+    #     views.home,
+    #     name="home",
+    # ),
     path(
         # "<slug:token>/ajouter/content/rubrique/",
         "/?/ajouter/content/rubrique/",

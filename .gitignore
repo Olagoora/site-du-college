@@ -335,6 +335,8 @@ celerybeat.pid
 env/
 venv/
 ENV/
+[Vv][Ee][Nn][Vv]/
+[Ee][Nn][Vv]/
 env.bak/
 venv.bak/
 
@@ -398,7 +400,12 @@ tempCodeRunnerFile.py
 # Streamlit
 .streamlit/secrets.toml
 
+# Backup
+**/__backup__/
 
+# ==================================================
 # ...
-practical/
-practical/**
+# ==================================================
+
+**/uploads/
+**/uploads/**
