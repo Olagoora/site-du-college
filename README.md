@@ -81,7 +81,3 @@ Les scripts ne supposent pas que le projet utilise Django. Au premier lancement,
 - `practical git` détecte le dépôt et accepte des chemins relatifs à sa racine.
 
 La commande courte `practical` est disponible dans Windows PowerShell et PowerShell 7 après le chargement du profil. On peut aussi lancer le répartiteur directement avec `.\practical.ps1` depuis la racine du projet.
-
-
-
-
